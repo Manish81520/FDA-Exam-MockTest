@@ -201,6 +201,14 @@ Restart the backend to load file-based changes. On a deployed site, use the admi
 
 Each exam must include an `exam_id`, title, duration, and at least one question. Every question needs a unique `id`, a known topic key from `data/topics.json`, four non-empty options, and a `correct_index` from `0` to `3`. Optional question fields include `question_en`, `options_en`, and `explanation`; option E ("don't know") is added by the app. Question, option, and explanation text supports safe formatting tags such as `<u>`, `<strong>`, `<em>`, `<sup>`, `<sub>`, and `<br>`. HTML attributes, scripts, and embedded content are not applied. Exam scoring fields can be set in the JSON; the defaults are +1 for correct, -0.25 for wrong or blank, and 0 for option E.
 
+### Match the following
+
+Upload [the bilingual example](examples/match-the-following.json) in the admin screen or copy its question into an exam. The example is kept outside the live exam directory.
+
+Add a `matching` object to the question. Its `left` and `right` lists each need at least two items. Each item has a unique `label` within its list, a `text` value and an optional `text_en` translation. The optional `left_title` and `right_title` appear next to List I and List II.
+
+Keep the four answer options as strings of pairs, such as `"P-3, Q-1, R-4, S-2"`. Use the labels from the lists in the same order across options. A candidate selects one complete combination. The usual zero-based `correct_index`, marking scheme and option E apply. Older questions containing an HTML table and four sets of pairs also receive the matching layout. Plain-text lists need to be moved into `matching` to use the two columns.
+
 ## Deployment checklist
 
 - Build the frontend with `cd frontend && npm ci && npm run build`.

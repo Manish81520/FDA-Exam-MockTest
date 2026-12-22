@@ -55,7 +55,8 @@ def payload(conn: sqlite3.Connection, a: dict) -> dict:
                       "blank": str(exam.marks_blank), "decline": str(exam.marks_decline)},
             "questions": [{"id": q.id, "topic": q.topic, "topic_label": labels.get(q.topic, q.topic),
                            "question": q.question, "options": q.options,
-                           "question_en": q.question_en, "options_en": q.options_en}
+                           "question_en": q.question_en, "options_en": q.options_en,
+                           "matching": q.matching.model_dump() if q.matching else None}
                           for q in exam.questions],
             "answers": _answers(conn, a["id"])}
 

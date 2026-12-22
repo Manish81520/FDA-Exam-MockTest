@@ -10,9 +10,17 @@ export interface HistoryItem {
   id: string; exam_id: string; status: "in_progress" | "submitted";
   title: string; started_at: number; net: string | null; max: string | null;
 }
+export interface MatchItem {
+  label: string; text: string; text_en: string;
+}
+export interface Matching {
+  left_title: string; right_title: string;
+  left: MatchItem[]; right: MatchItem[];
+}
 export interface Question {
   id: string; topic: string; topic_label: string; question: string; options: string[];
   question_en: string; options_en: string[];
+  matching?: Matching | null;
 }
 export interface Attempt {
   id: string; exam_id: string; title: string; paper_label: string; status: string;

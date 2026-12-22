@@ -16,6 +16,7 @@ export const K = {
   note: "ಗಮನಿಸಿ:",
   banner: (pen: string) => `ಉತ್ತರಿಸದ ಪ್ರಶ್ನೆಗಳಿಗೆ -${pen} ಅಂಕ ಕಡಿತವಾಗುತ್ತದೆ. (ದಂಡ ತಪ್ಪಿಸಲು ಆಯ್ಕೆ 'ಉ' [E] ಬಳಸಿ).`,
   right: "ಸರಿ", wrong: "ತಪ್ಪು", blankShort: "ಖಾಲಿ",
+  combination: "ಸರಿಯಾದ ಸಂಯೋಜನೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ (Choose the correct combination)",
   eDivider: "ಖಚಿತವಿಲ್ಲದಿದ್ದರೆ – ದಂಡವಿಲ್ಲದ ಆಯ್ಕೆ", dec: "ಉತ್ತರ ಗೊತ್ತಿಲ್ಲ / ಉತ್ತರಿಸಲು ಬಯಸುವುದಿಲ್ಲ",
   eNote: (m: string) => `${m} ಅಂಕ (ಯಾವುದೇ ದಂಡ ಅನ್ವಯಿಸುವುದಿಲ್ಲ / No penalty)`,
   later: "ನಂತರ ನೋಡುತ್ತೇನೆ (Mark for Review)", save: "ಉಳಿಸಿ ಮತ್ತು ಮುಂದೆ (Save & Next)",

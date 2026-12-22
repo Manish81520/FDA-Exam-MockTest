@@ -15,6 +15,26 @@ from . import config
 EXAM_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$")
 
 
+class MatchItem(BaseModel):
+    label: str = Field(pattern=r"^\S+$")
+    text: str = Field(pattern=r"\S")
+    text_en: str = ""
+
+
+class Matching(BaseModel):
+    left_title: str = ""
+    right_title: str = ""
+    left: list[MatchItem] = Field(min_length=2)
+    right: list[MatchItem] = Field(min_length=2)
+
+    @field_validator("left", "right")
+    @classmethod
+    def _unique_labels(cls, items: list[MatchItem]) -> list[MatchItem]:
+        if len({item.label for item in items}) != len(items):
+            raise ValueError("matching labels must be unique within each list")
+        return items
+
+
 class Question(BaseModel):
     id: str = Field(min_length=1)
     topic: str
@@ -24,6 +44,7 @@ class Question(BaseModel):
     explanation: str = ""
     question_en: str = ""
     options_en: list[str] = Field(default_factory=list)
+    matching: Matching | None = None
 
     @field_validator("options_en")
     @classmethod

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api";
 import Icon from "../components/Icon";
+import { Combination, isMatching, MatchLists } from "../components/Matching";
 import RichText from "../components/RichText";
 import { clock, LETTERS } from "../format";
 import { K } from "../i18n";
@@ -251,10 +252,12 @@ export default function Result({ id, onHome, notify }: Props) {
           {review.length === 0 && <p className="result-empty">No questions in this category.</p>}
           {review.map((item) => {
             const question = questionById.get(item.id);
+            const matching = question && isMatching(question);
+            const OptionText = matching ? Combination : RichText;
             const questionText = question?.question_en || item.question;
             const topicLabel = question?.topic_label || item.topic;
             return (
-              <article className={`result-question card outcome-${item.outcome}`} key={item.id}>
+              <article className={`result-question card outcome-${item.outcome}${matching ? " matching" : ""}`} key={item.id}>
                 <div className="result-question-head">
                   <span className="result-question-number">Question {r.review.indexOf(item) + 1}</span>
                   <span className="result-question-topic">{topicLabel}</span>
@@ -264,6 +267,7 @@ export default function Result({ id, onHome, notify }: Props) {
                 {question?.question_en && question.question_en !== item.question && (
                   <div className="result-question-kannada"><RichText content={item.question} /></div>
                 )}
+                {question?.matching && <MatchLists lists={question.matching} />}
                 <div className="result-answer-summary">
                   <div><span>Your answer · ನಿಮ್ಮ ಉತ್ತರ</span><strong>{answerLabel(item, question)}</strong></div>
                   <div><span>Correct answer · ಸರಿಯಾದ ಉತ್ತರ</span>
@@ -279,7 +283,7 @@ export default function Result({ id, onHome, notify }: Props) {
                       <div className={`result-option${correct ? " is-correct" : ""}${selected && !correct ? " is-selected-wrong" : ""}`}
                         key={`${item.id}-${optionIndex}`}>
                         <span className="result-option-letter">{LETTERS[optionIndex]}</span>
-                        <div><span><RichText content={englishOption || option} /></span>
+                        <div><span><OptionText content={englishOption || option} /></span>
                           {englishOption && englishOption !== option && <small><RichText content={option} /></small>}</div>
                         {correct && <b>Correct</b>}
                         {selected && !correct && <b>Your choice</b>}
